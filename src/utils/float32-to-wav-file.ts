@@ -1,4 +1,4 @@
-export function float32ToWav(samples: Float32Array) {
+export function float32ToWavFile(samples: Float32Array) {
   const sampleRate = 16000;
   const numChannels = 1;
   const bytesPerSample = 2; // 16-bit PCM
@@ -34,5 +34,5 @@ export function float32ToWav(samples: Float32Array) {
     offset += 2;
   }
 
-  return new Blob([buffer], { type: "audio/wav" });
+  return new File([buffer], "audio.wav", { type: "audio/wav" });
 }
