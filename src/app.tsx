@@ -1,12 +1,20 @@
 import { useMicVAD } from "@ricky0123/vad-react";
 
+import { float32ToWav } from "@/utils/float32-to-wav";
+import { transcribe } from "@/lib/groq/transcribe";
+
 export function App() {
   const { userSpeaking } = useMicVAD({
-    onSpeechStart: () => {
-      console.log("Speech started");
+    onSpeechEnd: async (audio: Float32Array) => {
+      const wavBlob = float32ToWav(audio);
+      const wavFile = new File([wavBlob], "audio.wav", {
+        type: "audio/wav",
+      });
+      const transcription = await transcribe(wavFile);
+      console.log("The user said:", transcription);
     },
-    onSpeechEnd: () => {
-      console.log("Speech ended");
+    onSpeechStart: () => {
+      console.log("The user started speaking");
     },
     onnxWASMBasePath: "/",
     baseAssetPath: "/",
