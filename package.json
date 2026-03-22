@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bunx --bun vite dev",
+    "dev": "bunx vite dev",
     "check-types": "bunx tsc --noEmit",
     "lint": "bunx eslint --cache",
     "lint:fix": "bunx eslint --cache --fix",
@@ -31,10 +31,15 @@
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.57.1",
-    "vite": "^8.0.1"
+    "vite": "^8.0.1",
+    "vite-plugin-static-copy": "^3.3.0"
   },
   "dependencies": {
+    "@ricky0123/vad-react": "^0.0.36",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
-  }
+  },
+  "trustedDependencies": [
+    "protobufjs"
+  ]
 }
