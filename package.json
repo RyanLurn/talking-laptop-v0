@@ -9,7 +9,9 @@
     "lint": "bunx eslint --cache",
     "lint:fix": "bunx eslint --cache --fix",
     "format": "bunx prettier . --write --cache",
-    "format:check": "bunx prettier . --check --cache"
+    "format:check": "bunx prettier . --check --cache",
+    "check": "bun run check-types && bun run lint && bun run format:check",
+    "fix": "bun run lint:fix && bun run format"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
