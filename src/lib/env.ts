@@ -3,6 +3,9 @@ import { z } from "zod";
 
 export const env = createEnv({
   client: {
+    VITE_GROQ_STT_MODEL: z
+      .enum(["whisper-large-v3-turbo", "whisper-large-v3"])
+      .catch("whisper-large-v3-turbo"),
     VITE_GROQ_API_KEY: z.string().min(1),
   },
   runtimeEnv: import.meta.env,
