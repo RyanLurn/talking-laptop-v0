@@ -7,7 +7,9 @@
     "dev": "bunx --bun vite dev",
     "check-types": "bunx tsc --noEmit",
     "lint": "bunx eslint --cache",
-    "lint:fix": "bunx eslint --cache --fix"
+    "lint:fix": "bunx eslint --cache --fix",
+    "format": "bunx prettier . --write --cache",
+    "format:check": "bunx prettier . --check --cache"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -21,6 +23,9 @@
     "eslint-plugin-perfectionist": "^5.7.0",
     "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^17.4.0",
+    "prettier": "3.8.1",
+    "prettier-plugin-curly": "0.4.1",
+    "prettier-plugin-tailwindcss": "0.7.2",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.57.1",
