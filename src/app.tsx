@@ -1,8 +1,10 @@
 import { useMicVAD } from "@ricky0123/vad-react";
 import { useState } from "react";
 
+import { playReadableStream } from "@/utils/play-readable-stream";
 import { float32ToWavFile } from "@/utils/float32-to-wav-file";
 import { transcribe } from "@/lib/groq/transcribe";
+import { speak } from "@/lib/elevenlabs/speak";
 import { type Message, db } from "@/utils/db";
 import { respond } from "@/lib/groq/respond";
 
@@ -32,6 +34,13 @@ export function App() {
         role: "assistant",
       };
       db.messages.push(newAssistantMessage);
+
+      if (assistantResponse) {
+        setAssistantState("speaking");
+        const speechStream = await speak(assistantResponse);
+        await playReadableStream(speechStream);
+      }
+
       setAssistantState("idle");
     },
     onSpeechStart: () => {

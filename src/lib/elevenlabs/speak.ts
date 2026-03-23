@@ -7,7 +7,8 @@ export async function speak(text: string) {
     apiKey: env.VITE_ELEVENLABS_API_KEY,
   });
 
-  const speech = await client.textToSpeech.convert("MEJe6hPrI48Kt2lFuVe3", {
+  const speech = await client.textToSpeech.convert("hpp4J3VqNfWAUOO0d1Us", {
+    modelId: "eleven_flash_v2_5",
     text,
   });
 
