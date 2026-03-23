@@ -1,4 +1,5 @@
 import { useMicVAD } from "@ricky0123/vad-react";
+import { useState } from "react";
 
 import { float32ToWavFile } from "@/utils/float32-to-wav-file";
 import { transcribe } from "@/lib/groq/transcribe";
@@ -6,8 +7,13 @@ import { type Message, db } from "@/utils/db";
 import { respond } from "@/lib/groq/respond";
 
 export function App() {
-  const { userSpeaking } = useMicVAD({
+  const [assistantState, setAssistantState] = useState<
+    "listening" | "thinking" | "speaking" | "idle"
+  >("idle");
+  const { errored } = useMicVAD({
     onSpeechEnd: async (audio: Float32Array) => {
+      setAssistantState("thinking");
+
       const wavFile = float32ToWavFile(audio);
       const transcription = await transcribe(wavFile);
       console.log("The user said:", transcription);
@@ -26,19 +32,35 @@ export function App() {
         role: "assistant",
       };
       db.messages.push(newAssistantMessage);
+      setAssistantState("idle");
     },
     onSpeechStart: () => {
-      console.log("The user started speaking");
+      setAssistantState("listening");
     },
     onnxWASMBasePath: "/",
     baseAssetPath: "/",
     model: "v5",
   });
 
+  if (errored) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center gap-4">
+        <h1 className="text-4xl font-bold text-red-500">An error occurred:</h1>
+        <p className="text-lg text-red-500">{errored}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-screen flex-col items-center justify-center gap-4">
       <h1 className="text-4xl font-bold">
-        {userSpeaking ? "Listening..." : "Say something!"}
+        {assistantState === "listening"
+          ? "Listening..."
+          : assistantState === "thinking"
+            ? "Thinking..."
+            : assistantState === "speaking"
+              ? "Speaking..."
+              : "Say something!"}
       </h1>
     </div>
   );
