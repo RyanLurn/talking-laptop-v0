@@ -13,9 +13,7 @@ export function App() {
       console.log("The user said:", transcription);
 
       const newUserMessage: Message = {
-        id: crypto.randomUUID(),
         content: transcription,
-        createdAt: new Date(),
         role: "user",
       };
       db.messages.push(newUserMessage);
@@ -25,8 +23,6 @@ export function App() {
 
       const newAssistantMessage: Message = {
         content: assistantResponse ?? "",
-        id: crypto.randomUUID(),
-        createdAt: new Date(),
         role: "assistant",
       };
       db.messages.push(newAssistantMessage);
